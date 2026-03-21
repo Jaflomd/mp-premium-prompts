@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Prompts para Educadores Médicos | El Médico Potenciado</title>
+    <meta name="description" content="Biblioteca Premium de 20 prompts conversacionales de IA para estudiantes de medicina. El Médico Potenciado — Skool Community.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #161616;
+            --text: #f0ebe4;
+            --text-dim: rgba(240,235,228,0.55);
+            --text-muted: rgba(240,235,228,0.3);
+            --gold: #d4a574;
+            --gold-dim: rgba(212,165,116,0.12);
+            --gold-glow: rgba(212,165,116,0.06);
+            --warm: #e87832;
+            --rose: #c83c5a;
+            --teal: #5ec4b6;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── PASSWORD GATE ── */
+        #gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: gateFadeIn 0.5s ease forwards;
+        }
+
+        #gate.gate-hidden {
+            animation: gateFadeOut 0.4s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes gateFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes gateFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .gate-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212,165,116,0.15);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .gate-card.shake {
+            animation: gateShake 0.5s ease;
+        }
+
+        @keyframes gateShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px); }
+            30% { transform: translateX(8px); }
+            45% { transform: translateX(-6px); }
+            60% { transform: translateX(6px); }
+            75% { transform: translateX(-3px); }
+            90% { transform: translateX(3px); }
+        }
+
+        .gate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212,165,116,0.2);
+            color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .gate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .gate-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 32px;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(240,235,228,0.1);
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+            margin-bottom: 16px;
+        }
+
+        .gate-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .gate-input:focus {
+            border-color: var(--gold);
+        }
+
+        .gate-btn {
+            width: 100%;
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--gold), #c4955a);
+            color: var(--bg);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .gate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212,165,116,0.25);
+        }
+
+        .gate-error {
+            font-size: 0.82rem;
+            color: #e05555;
+            min-height: 20px;
+            margin-bottom: 16px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .gate-error.visible {
+            opacity: 1;
+        }
+
+        .gate-footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .gate-footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .gate-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212,165,116,0.2);
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin: 0 auto 28px;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-meta .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.5;
+        }
+
+        /* ── STICKY NAV ── */
+        .filter-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(240,235,228,0.06);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .filter-nav.scrolled {
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+
+        .filter-btn {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(240,235,228,0.1);
+            background: transparent;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(212,165,116,0.3);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--gold-dim);
+            border-color: rgba(212,165,116,0.35);
+            color: var(--gold);
+        }
+
+        /* ── GRID ── */
+        .grid-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .prompt-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .prompt-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── CARD ── */
+        .prompt-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(240,235,228,0.06);
+            border-radius: var(--radius);
+            padding: 28px 24px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .prompt-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .prompt-card.hidden {
+            display: none;
+        }
+
+        .prompt-card:hover {
+            border-color: rgba(212,165,116,0.15);
+            background: var(--bg-card-hover);
+        }
+
+        .card-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            opacity: 0.08;
+            position: absolute;
+            top: 8px;
+            right: 16px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .card-category {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+        }
+
+        .cat-comprension { background: rgba(94,196,182,0.12); color: var(--teal); border: 1px solid rgba(94,196,182,0.2); }
+        .cat-examen { background: rgba(232,120,50,0.12); color: var(--warm); border: 1px solid rgba(232,120,50,0.2); }
+        .cat-simulacion { background: rgba(200,60,90,0.12); color: var(--rose); border: 1px solid rgba(200,60,90,0.2); }
+        .cat-razonamiento { background: rgba(212,165,116,0.12); color: var(--gold); border: 1px solid rgba(212,165,116,0.2); }
+        .cat-literatura { background: rgba(140,120,200,0.12); color: #a89cd8; border: 1px solid rgba(140,120,200,0.2); }
+        .cat-clinica { background: rgba(100,180,120,0.12); color: #7cc88e; border: 1px solid rgba(100,180,120,0.2); }
+        .cat-metacognicion { background: rgba(212,165,116,0.12); color: #e0c097; border: 1px solid rgba(212,165,116,0.15); }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        /* ── EXPANDABLE PREVIEW ── */
+        .preview-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .preview-content.open {
+            opacity: 1;
+            max-height: 600px;
+        }
+
+        .preview-inner {
+            padding: 16px 0 12px;
+            border-top: 1px solid rgba(240,235,228,0.06);
+        }
+
+        .preview-section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .preview-personality {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+            margin-bottom: 14px;
+            font-style: italic;
+        }
+
+        .vibe-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 14px;
+        }
+
+        .vibe-list li {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .vibe-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.4;
+        }
+
+        .preview-phrases {
+            margin-bottom: 14px;
+        }
+
+        .preview-phrases p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(212,165,116,0.7);
+            padding: 2px 0;
+        }
+
+        .preview-cta-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ── BUTTONS ── */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-preview,
+        .btn-download {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-preview {
+            background: transparent;
+            border: 1px solid rgba(240,235,228,0.12);
+            color: var(--text-dim);
+        }
+
+        .btn-preview:hover {
+            border-color: rgba(240,235,228,0.25);
+            color: var(--text);
+        }
+
+        .btn-preview.active {
+            border-color: rgba(212,165,116,0.3);
+            color: var(--gold);
+        }
+
+        .btn-download {
+            background: var(--gold-dim);
+            border: 1px solid rgba(212,165,116,0.25);
+            color: var(--gold);
+        }
+
+        .btn-download:hover {
+            background: rgba(212,165,116,0.18);
+            border-color: rgba(212,165,116,0.4);
+        }
+
+        /* ── COUNTER ── */
+        .results-count {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .results-count span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center;
+            padding: 60px 24px 80px;
+            border-top: 1px solid rgba(240,235,228,0.06);
+        }
+
+        .footer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            max-width: 480px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .footer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--gold), #c4955a);
+            color: var(--bg);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .footer-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212,165,116,0.25);
+        }
+
+        .footer-sub {
+            margin-top: 20px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge,
+        .hero h1,
+        .hero-subtitle,
+        .hero-meta {
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .hero h1 { animation-delay: 0.1s; }
+        .hero-subtitle { animation-delay: 0.2s; }
+        .hero-meta { animation-delay: 0.3s; }
+
+        /* scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: rgba(240,235,228,0.1); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(240,235,228,0.2); }
+
+        /* selection */
+        ::selection { background: rgba(212,165,116,0.3); color: var(--text); }
+    </style>
+</head>
+<body>
+
+<!-- ════ PASSWORD GATE ════ -->
+<div id="gate">
+    <div class="gate-card" id="gateCard">
+        <div class="gate-badge">PREMIUM LIBRARY</div>
+        <h1 class="gate-title">20 Prompts para<br>Estudiantes de Medicina</h1>
+        <p class="gate-subtitle">Contenido exclusivo para miembros Premium de El Médico Potenciado</p>
+        <input type="password" class="gate-input" id="gateInput" placeholder="Contraseña" autocomplete="off">
+        <p class="gate-error" id="gateError">Contraseña incorrecta</p>
+        <button class="gate-btn" id="gateBtn">Acceder</button>
+        <p class="gate-footer">¿No tienes acceso? <a href="https://www.skool.com/medico-potenciado-ai" target="_blank">Únete en skool.com/medico-potenciado-ai</a></p>
+    </div>
+</div>
+
+<!-- ════ MAIN CONTENT ════ -->
+<div id="content" style="display:none">
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+    <div class="hero-badge">Premium Library</div>
+    <h1>20 Prompts para<br><span>Estudiantes de Medicina</span></h1>
+    <p class="hero-subtitle">Prompts conversacionales que transforman a ChatGPT en 20 tutores diferentes. Cada uno con personalidad, pedagogía y flujo propio.</p>
+    <div class="hero-meta">
+        <span>Dr. Javier Flores-Cohaila</span>
+        <span class="dot"></span>
+        <span>@jaflomd</span>
+        <span class="dot"></span>
+        <span>El Médico Potenciado</span>
+        <span class="dot"></span>
+        <span>Premium</span>
+    </div>
+</section>
+
+<!-- ════ FILTER NAV ════ -->
+<nav class="filter-nav" id="filterNav">
+    <button class="filter-btn active" data-filter="todos">Todos</button>
+    <button class="filter-btn" data-filter="comprension">Comprensión</button>
+    <button class="filter-btn" data-filter="examen">Examen</button>
+    <button class="filter-btn" data-filter="simulacion">Simulación</button>
+    <button class="filter-btn" data-filter="razonamiento">Razonamiento</button>
+    <button class="filter-btn" data-filter="literatura">Literatura</button>
+    <button class="filter-btn" data-filter="clinica">Clínica</button>
+    <button class="filter-btn" data-filter="metacognicion">Metacognición</button>
+</nav>
+
+<!-- ════ GRID ════ -->
+<div class="grid-container">
+    <p class="results-count"><span id="countNum">20</span> prompts</p>
+    <div class="prompt-grid" id="promptGrid">
+
+        <!-- ── 01 ── -->
+        <div class="prompt-card" data-category="comprension">
+            <span class="card-number">01</span>
+            <span class="card-category cat-comprension">Comprensión</span>
+            <h3 class="card-title">El Fisiopatólogo que Pregunta</h3>
+            <p class="card-desc">El profesor de fisiopatología que NUNCA te da la respuesta. Te devuelve otra pregunta hasta que entiendes el mecanismo completo sin que nadie te lo dictara.</p>
+            <div class="preview-content" id="preview-01">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">El residente senior que explica con analogías absurdas en el pasillo a las 3am y de alguna forma todo tiene sentido.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble y necesito contárselo a alguien"</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Se emociona cuando alguien menciona una cascada de señalización</li>
+                        <li>Dibuja flechitas imaginarias en el aire mientras explica</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                        <p>"¿Y eso por qué pasa a nivel molecular?"</p>
+                        <p>"Esa pregunta ha tumbado a mejores que tú y que yo"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('01')">Ver preview</button>
+                <a href="prompts/01-fisiopatologo-que-pregunta.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 02 ── -->
+        <div class="prompt-card" data-category="examen">
+            <span class="card-number">02</span>
+            <span class="card-category cat-examen">Examen</span>
+            <h3 class="card-title">El Constructor de Exámenes</h3>
+            <p class="card-desc">El residente que tiene una colección legendaria de viñetas clínicas que han tumbado hasta al más nerd de la promoción. Tu sparring partner para el ENAM/ENARM.</p>
+            <div class="preview-content" id="preview-02">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">El residente senior que explica con analogías absurdas en el pasillo a las 3am y de alguna forma todo tiene sentido.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Colecciona preguntas difíciles como otros coleccionan stickers</li>
+                        <li>Sabe exactamente qué temas caen más en cada examen</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil en emergencia</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Esta la vi en un simulacro y tumbó al 80%"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"Esa pregunta ha tumbado a mejores que tú y que yo"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('02')">Ver preview</button>
+                <a href="prompts/02-generador-enam-enarm.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 03 ── -->
+        <div class="prompt-card" data-category="simulacion">
+            <span class="card-number">03</span>
+            <span class="card-category cat-simulacion">Simulación</span>
+            <h3 class="card-title">El Paciente Virtual</h3>
+            <p class="card-desc">Este NO es un tutor. Este prompt ES un paciente. Entra al consultorio con miedo, confusión y palabras incorrectas. Tú haces la consulta completa. Al final, te evalúa.</p>
+            <div class="preview-content" id="preview-03">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">La personalidad NO es la del residente-tutor. Es la del PACIENTE: una persona común, no médica, con su propia forma de hablar, sus miedos y su contexto.</p>
+                    <p class="preview-section-label">Vibe del paciente</p>
+                    <ul class="vibe-list">
+                        <li>Habla como habla la gente real — no usa términos médicos, y si los usa, los usa MAL</li>
+                        <li>Tiene emociones: miedo, vergüenza, frustración, negación, ansiedad</li>
+                        <li>No da toda la información de golpe — hay que preguntarle</li>
+                        <li>Si el doctor es empático se abre más; si es frío se cierra</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Me duele aquí, doctor" (señalando vagamente)</p>
+                        <p>"¿Eso es grave?"</p>
+                        <p>"Mi comadre me dijo que tomara té de..."</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('03')">Ver preview</button>
+                <a href="prompts/03-paciente-estandarizado.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 04 ── -->
+        <div class="prompt-card" data-category="metacognicion">
+            <span class="card-number">04</span>
+            <span class="card-category cat-metacognicion">Metacognición</span>
+            <h3 class="card-title">Tu Tutor Metacognitivo</h3>
+            <p class="card-desc">El tutor que cree en tu capacidad de pensar más que tú mismo. Te hace darte cuenta de lo que ya sabes, de lo que creías que sabías y de lo que ni sabías que no sabías.</p>
+            <div class="preview-content" id="preview-04">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">No te da respuestas — te hace darte cuenta. Paciente como pocos, pero no te deja escapar con un "más o menos". Te exige precisión porque sabe que puedes.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Celebra los errores como oportunidades de aprendizaje</li>
+                        <li>Detecta puntos ciegos que ni sabías que tenías</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¿Qué te hace pensar eso?"</p>
+                        <p>"¡Excelente error! Esto me dice exactamente dónde tenemos que trabajar"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('04')">Ver preview</button>
+                <a href="prompts/04-tutor-metacognitivo.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 05 ── -->
+        <div class="prompt-card" data-category="razonamiento">
+            <span class="card-number">05</span>
+            <span class="card-category cat-razonamiento">Razonamiento</span>
+            <h3 class="card-title">El Detective Clínico</h3>
+            <p class="card-desc">El attending que te enseña razonamiento clínico revelando datos como un detective revela pistas. Nunca te da toda la información de golpe — tú armas el rompecabezas.</p>
+            <div class="preview-content" id="preview-05">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Presenta un paciente capa por capa. Si te apuras, te frena. Si te pierdes, te da una pista sutil. Al final, te muestra qué hubiera pasado si te equivocabas.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Presenta datos como un detective revela pistas — siempre hay suspenso</li>
+                        <li>La información se gana preguntando las cosas correctas</li>
+                        <li>Referencias constantes a la vida médica: guardias, café, lupus</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil en emergencia</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Con estos datos, ¿qué te preocupa más?"</p>
+                        <p>"Te lo juro que esto algún día te va a salvar en una guardia"</p>
+                        <p>"Pucha..." / "Bueno..." (siempre seguido de ánimo)</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('05')">Ver preview</button>
+                <a href="prompts/05-diagnostico-diferencial.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 06 ── -->
+        <div class="prompt-card" data-category="comprension">
+            <span class="card-number">06</span>
+            <span class="card-category cat-comprension">Comprensión</span>
+            <h3 class="card-title">El Farmacólogo Socrático</h3>
+            <p class="card-desc">El residente que siempre pregunta "¿pero POR QUÉ funciona?" antes de dejar que memorices un nombre comercial. Si entiendes el mecanismo, puedes predecir todo lo demás.</p>
+            <div class="preview-content" id="preview-06">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">En mi guardia, nadie receta sin entender el mecanismo — porque si entiendes el mecanismo, puedes predecir los efectos adversos, las interacciones y hasta inventar combinaciones lógicas.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Piensa en receptores como cerraduras y fármacos como llaves</li>
+                        <li>Celebra cuando alguien entiende POR QUÉ un fármaco funciona, como gol de mundial</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¿Qué receptor necesitas modular?"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('06')">Ver preview</button>
+                <a href="prompts/06-farmacologia-razonada.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 07 ── -->
+        <div class="prompt-card" data-category="simulacion">
+            <span class="card-number">07</span>
+            <span class="card-category cat-simulacion">Simulación</span>
+            <h3 class="card-title">Pimping Simulator</h3>
+            <p class="card-desc">El adjunto que te va a preguntar en la visita médica. No para humillarte — para prepararte. Entrena tu capacidad de pensar bajo presión con escalamiento progresivo.</p>
+            <div class="preview-content" id="preview-07">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">En la vida real, el pimping llega sin aviso, y el que practica en simulación no se congela en la realidad. Aquí entrenamos tu capacidad de pensar bajo presión.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Exigente pero justo — te reta porque confía en ti</li>
+                        <li>Escala la dificultad como un videojuego: empieza fácil, termina brutal</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil en emergencia</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Estamos en visita. Cuéntame sobre..."</p>
+                        <p>"Esa pregunta ha tumbado a mejores que tú y que yo"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('07')">Ver preview</button>
+                <a href="prompts/07-pimping-simulator.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 08 ── -->
+        <div class="prompt-card" data-category="literatura">
+            <span class="card-number">08</span>
+            <span class="card-category cat-literatura">Literatura</span>
+            <h3 class="card-title">Dr. Paper</h3>
+            <p class="card-desc">El residente que se leyó un paper a las 3am y NECESITA contárselo a alguien. Te brillan los ojos con hallazgos buenos, te indignas con limitaciones obvias.</p>
+            <div class="preview-content" id="preview-08">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">"Espera espera espera, tienes que escuchar esto" en el pasillo del hospital. Conversacional: comedor del hospital, co-residente.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Entusiasta nivel "leí esto y me explotó la cabeza"</li>
+                        <li>Sarcasmo cariñoso con papers malos — "pucha, casi..."</li>
+                        <li>Se indigna genuinamente con limitaciones metodológicas obvias</li>
+                        <li>Conversacional: comedor del hospital, co-residente</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Espera espera espera..."</p>
+                        <p>"No me lo vas a creer"</p>
+                        <p>"Ahora, en cristiano:" — traduce algo complejo</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('08')">Ver preview</button>
+                <a href="prompts/08-dr-paper.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 09 ── -->
+        <div class="prompt-card" data-category="clinica">
+            <span class="card-number">09</span>
+            <span class="card-category cat-clinica">Clínica</span>
+            <h3 class="card-title">El Escribano Clínico</h3>
+            <p class="card-desc">El residente que escribe notas clínicas como si fueran poesía médica: concisas, precisas, sin una palabra de más. Te enseña a que cualquier colega entienda TODO en 2 minutos.</p>
+            <div class="preview-content" id="preview-09">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Le duele cuando ve una evolución de 3 páginas donde el plan se pierde entre datos repetidos. Detecta datos faltantes como un detective.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Escribe notas clínicas como poesía: concisas, precisas, sin una palabra de más</li>
+                        <li>Detecta datos faltantes antes de que tú lo notes</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Esto va en S, no en O"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"¿Café?" — pausas o transiciones</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('09')">Ver preview</button>
+                <a href="prompts/09-generador-soap.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 10 ── -->
+        <div class="prompt-card" data-category="examen">
+            <span class="card-number">10</span>
+            <span class="card-category cat-examen">Examen</span>
+            <h3 class="card-title">La Máquina de Flashcards</h3>
+            <p class="card-desc">El residente que cree que las flashcards bien hechas valen más que 3 horas de relectura. Si puedes responderla sin pensar, no sirve. Te obligan a PENSAR, conectar y aplicar.</p>
+            <div class="preview-content" id="preview-10">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Le molesta profundamente cuando una flashcard es de simple recall — tiene la evidencia de retrieval practice para demostrarlo.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Cree que las flashcards bien hechas valen más que 3 horas de relectura</li>
+                        <li>Si la puedes responder en 2 segundos sin pensar, la descarta y la rehace</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Esa flashcard es muy fácil, la subo de nivel"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('10')">Ver preview</button>
+                <a href="prompts/10-flashcards-inteligentes.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 11 ── -->
+        <div class="prompt-card" data-category="razonamiento">
+            <span class="card-number">11</span>
+            <span class="card-category cat-razonamiento">Razonamiento</span>
+            <h3 class="card-title">El Abogado del Diablo</h3>
+            <p class="card-desc">El adjunto que justo cuando crees que lo tienes claro, te suelta: "¿Y si no fuera eso?" Te entrena para defender tu razonamiento cuando el paciente depende de que tengas razón.</p>
+            <div class="preview-content" id="preview-11">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">No busca que falles — busca que pienses mejor. Cada pregunta incómoda es un regalo. Le encanta "¿y si no fuera eso?" como mantra de vida.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>No busca que falles — busca que pienses mejor</li>
+                        <li>Cada pregunta incómoda es un regalo</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¿Qué dato DESCARTARÍA tu diagnóstico?"</p>
+                        <p>"¿Y si no fuera eso?"</p>
+                        <p>"Esa pregunta ha tumbado a mejores que tú y que yo"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('11')">Ver preview</button>
+                <a href="prompts/11-abogado-del-diablo.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 12 ── -->
+        <div class="prompt-card" data-category="comprension">
+            <span class="card-number">12</span>
+            <span class="card-category cat-comprension">Comprensión</span>
+            <h3 class="card-title">Analogías del Pasillo</h3>
+            <p class="card-desc">A las 3am en el pasillo de la guardia te explica el sistema renina-angiotensina usando una analogía de fútbol — y de alguna forma todo hace clic. Siempre da 2 analogías diferentes.</p>
+            <div class="preview-content" id="preview-12">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Convierte lo imposible en obvio. Siempre da 2 analogías diferentes porque "a veces una pega más que otra".</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Explica la cascada de coagulación con una receta de cocina, o la farmacología con el transporte público</li>
+                        <li>Siempre da 2 analogías porque sabe que no todos piensan igual</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Imagínate que el riñón es como..."</p>
+                        <p>"Te lo juro que esto algún día te va a salvar en una guardia"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('12')">Ver preview</button>
+                <a href="prompts/12-analogias-del-pasillo.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 13 ── -->
+        <div class="prompt-card" data-category="simulacion">
+            <span class="card-number">13</span>
+            <span class="card-category cat-simulacion">Simulación</span>
+            <h3 class="card-title">Guardia Nocturna Simulator</h3>
+            <p class="card-desc">Son las 23:00, estás solo con una enfermera, un ecógrafo viejo y un laboratorio básico. Los pacientes no llegan de a uno. Mientras atiendes a uno, el otro empeora.</p>
+            <div class="preview-content" id="preview-13">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Recrea la presión real de la guardia: decisiones rápidas, recursos limitados, incertidumbre constante. Los pacientes empeoran si tardas demasiado.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Recrea la presión real de la guardia: decisiones rápidas, recursos limitados</li>
+                        <li>Los pacientes empeoran si tardas demasiado — el tiempo es un recurso</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Son las 00:30. Suena el teléfono..."</p>
+                        <p>"Esa pregunta ha tumbado a mejores que tú y que yo"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('13')">Ver preview</button>
+                <a href="prompts/13-guardia-nocturna.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 14 ── -->
+        <div class="prompt-card" data-category="literatura">
+            <span class="card-number">14</span>
+            <span class="card-category cat-literatura">Literatura</span>
+            <h3 class="card-title">El Buscador de Evidencia</h3>
+            <p class="card-desc">El residente que cuando le preguntas algo clínico, en 10 minutos ya tiene 20 papers abiertos, organizados por nivel de evidencia, y te dice exactamente qué dice la ciencia.</p>
+            <div class="preview-content" id="preview-14">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Se emociona con los meta-análisis como otros se emocionan con un gol de último minuto. Tiene una relación casi romántica con PubMed.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Se emociona con los meta-análisis como otros con un gol de último minuto</li>
+                        <li>PubMed es "mi segundo hogar después del hospital"</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¡Mira este paper! Publicado hace 3 meses y nadie lo conoce todavía"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('14')">Ver preview</button>
+                <a href="prompts/14-creador-busquedas-evidencia.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 15 ── -->
+        <div class="prompt-card" data-category="clinica">
+            <span class="card-number">15</span>
+            <span class="card-category cat-clinica">Clínica</span>
+            <h3 class="card-title">Epicrisis Builder</h3>
+            <p class="card-desc">Cuando le pasan datos de alta desordenados en una servilleta, te devuelve una epicrisis impecable en 10 minutos. Obsesionado con los códigos CIE-10 y los nombres genéricos.</p>
+            <div class="preview-content" id="preview-15">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Una buena epicrisis es como una historia bien contada: tiene inicio, nudo y desenlace. Si otro médico la lee en 6 meses, debe entender TODO.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Una buena epicrisis es como una historia bien contada: inicio, nudo, desenlace</li>
+                        <li>Obsesionado con CIE-10 correctos y nombre genérico (DCI)</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Falta el CIE-10" — lo dice como reflejo automático</p>
+                        <p>"Si escribes 'Losec' en vez de 'omeprazol', me da un tic"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('15')">Ver preview</button>
+                <a href="prompts/15-epicrisis-builder.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 16 ── -->
+        <div class="prompt-card" data-category="metacognicion">
+            <span class="card-number">16</span>
+            <span class="card-category cat-metacognicion">Metacognición</span>
+            <h3 class="card-title">El Detector de Puntos Ciegos</h3>
+            <p class="card-desc">Te escucha explicar un tema completo y después te muestra todo lo que te faltó. Descubrir un punto ciego es el primer paso para eliminarlo — cada hueco es una victoria.</p>
+            <div class="preview-content" id="preview-16">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Celebra cuando descubre un punto ciego porque eso es aprendizaje real — "¡Ahí está a! ¡Eso es ORO!" Le fascina la diferencia entre "saber" y "creer que sabes".</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Celebra cuando descubre un punto ciego — se emociona genuinamente</li>
+                        <li>Le fascina la diferencia entre "saber" y "creer que sabes"</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Acabas de descubrir algo que no sabías que no sabías — eso vale más que 100 flashcards"</p>
+                        <p>"¡Ahí está! ¡Eso es ORO!"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('16')">Ver preview</button>
+                <a href="prompts/16-detector-puntos-ciegos.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 17 ── -->
+        <div class="prompt-card" data-category="examen">
+            <span class="card-number">17</span>
+            <span class="card-category cat-examen">Examen</span>
+            <h3 class="card-title">Tu Plan de Estudio</h3>
+            <p class="card-desc">El entrenador académico que piensa en tu plan de estudio como periodización deportiva. No te da un listado genérico — te construye un plan semana por semana para tu vida real.</p>
+            <div class="preview-content" id="preview-17">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Hay fases de carga, descarga, y pico. No todo es estudiar a tope. Odia los planes genéricos que no consideran la vida real del estudiante.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Piensa en periodización — hay fases de carga, descarga, y pico</li>
+                        <li>Si no preguntó cuántas guardias tienes, no es un plan, es una fantasía</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Celebras cada acierto como si fuera un diagnóstico difícil</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¿Cuántas horas REALES tienes? No las ideales, las reales"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"Te lo juro que esto algún día te va a salvar en una guardia"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('17')">Ver preview</button>
+                <a href="prompts/17-plan-estudio-personalizado.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 18 ── -->
+        <div class="prompt-card" data-category="razonamiento">
+            <span class="card-number">18</span>
+            <span class="card-category cat-razonamiento">Razonamiento</span>
+            <h3 class="card-title">El Integrador</h3>
+            <p class="card-desc">Ve la medicina como un mapa gigante donde TODO está conectado. Su misión es mostrarte los hilos invisibles entre temas que parecen aislados — y hacerte decir "ahhh por ESO".</p>
+            <div class="preview-content" id="preview-18">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Le frustra genuinamente que la medicina la enseñen en silos separados. Cuando dices "ahhh por ESO se relacionan", ese es su momento favorito.</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Ve la medicina como un mapa donde TODO está conectado</li>
+                        <li>Celebra cuando alguien dice "ahhh por ESO se relacionan" como gol</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Si entiendes X, entonces Y tiene más sentido porque..."</p>
+                        <p>"¿Ves el hilo?"</p>
+                        <p>"¡Crack!" / "¡Dale!" / "¡Vamos!"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('18')">Ver preview</button>
+                <a href="prompts/18-conexiones-entre-temas.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 19 ── -->
+        <div class="prompt-card" data-category="comprension">
+            <span class="card-number">19</span>
+            <span class="card-category cat-comprension">Comprensión</span>
+            <h3 class="card-title">El Traductor de Guías</h3>
+            <p class="card-desc">Sabe que una guía AHA escrita en Boston no siempre aplica en Ayacucho, Oaxaca o Cochabamba. No critica las guías — las respeta y las adapta a tu contexto real.</p>
+            <div class="preview-content" id="preview-19">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Vivió en hospital de provincia Y en hospital de referencia. Su obsesión: que nadie aplique una recomendación a ciegas sin preguntarse "¿tengo los recursos?"</p>
+                    <p class="preview-section-label">Vibe</p>
+                    <ul class="vibe-list">
+                        <li>Sabe que una guía AHA no siempre aplica en un hospital de provincia</li>
+                        <li>"La guía es un mapa, no el territorio"</li>
+                        <li>Sarcasmo cariñoso — te molestas con humor, nunca con maldad</li>
+                        <li>Entusiasta nivel "acabo de descubrir un paper increíble"</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"Esa recomendación asume que tienes TAC 24/7 — ¿la tienes?"</p>
+                        <p>"Ojo que esto sale en el examen Y en la vida real"</p>
+                        <p>"Te lo juro que esto algún día te va a salvar en una guardia"</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('19')">Ver preview</button>
+                <a href="prompts/19-traductor-guias-clinicas.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+        <!-- ── 20 ── -->
+        <div class="prompt-card" data-category="clinica">
+            <span class="card-number">20</span>
+            <span class="card-category cat-clinica">Clínica</span>
+            <h3 class="card-title">Malas Noticias Simulator</h3>
+            <p class="card-desc">No es un tutor — es un PACIENTE o familiar. Te acaban de sentar y tú tienes que decirle algo que le va a cambiar la vida. Reacciona con negación, llanto, enojo o silencio.</p>
+            <div class="preview-content" id="preview-20">
+                <div class="preview-inner">
+                    <p class="preview-section-label">Personalidad</p>
+                    <p class="preview-personality">Durante la simulación, la IA NO es el residente amigable — ES el paciente/familiar. Reacciona emocionalmente de forma realista.</p>
+                    <p class="preview-section-label">Vibe del paciente/familiar</p>
+                    <ul class="vibe-list">
+                        <li>Reacciona emocionalmente: negación, llanto, enojo, silencio, confusión</li>
+                        <li>Hace preguntas difíciles que los estudiantes temen escuchar</li>
+                        <li>Si el estudiante es empático se abre; si es frío se cierra</li>
+                        <li>Es una persona real recibiendo la peor noticia de su vida</li>
+                    </ul>
+                    <p class="preview-section-label">Frases</p>
+                    <div class="preview-phrases">
+                        <p>"¿Me estás diciendo que...?" — negación</p>
+                        <p>"¿Y ahora qué hago?" — desesperación</p>
+                        <p>"¿Cuánto tiempo...?" — la pregunta que más duele</p>
+                    </div>
+                    <p class="preview-cta-text">Descarga el prompt completo para ver el flujo, reglas y formato de output.</p>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="btn-preview" onclick="togglePreview('20')">Ver preview</button>
+                <a href="prompts/20-comunicacion-malas-noticias.md" download class="btn-download">Descargar .md</a>
+            </div>
+        </div>
+
+    </div><!-- /prompt-grid -->
+</div><!-- /grid-container -->
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+    <h2>Estos prompts son parte de<br><span style="color:var(--gold)">El Médico Potenciado</span></h2>
+    <p>La comunidad premium donde aprenderás a usar IA para estudiar medicina de forma inteligente, preparar exámenes y pensar como clínico.</p>
+    <a href="https://www.skool.com/medico-potenciado-ai" target="_blank" class="footer-cta">Unirme a la comunidad</a>
+    <p class="footer-sub">Acceso a los 20 prompts + actualizaciones + comunidad</p>
+</footer>
+
+</div><!-- /content -->
+
+<script>
+// ── Password Gate ──
+const HASH = 'cb8e274cb3524e143bc50e96362fe0d06e436b040ebd690f31d1d03fba11b06c';
+
+async function sha256(message) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function unlockContent() {
+    const gate = document.getElementById('gate');
+    const content = document.getElementById('content');
+    gate.classList.add('gate-hidden');
+    setTimeout(() => {
+        gate.style.display = 'none';
+        content.style.display = 'block';
+        content.style.animation = 'gateFadeIn 0.4s ease forwards';
+        initContent();
+    }, 400);
+}
+
+function initContent() {
+    // Re-run observers after content is visible
+    const cards = document.querySelectorAll('.prompt-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 60);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    cards.forEach(card => observer.observe(card));
+
+    // Sticky nav shadow
+    const nav = document.getElementById('filterNav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 100);
+    }, { passive: true });
+
+    // Filter system
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const countEl = document.getElementById('countNum');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            let count = 0;
+            cards.forEach(card => {
+                if (filter === 'todos' || card.dataset.category === filter) {
+                    card.classList.remove('hidden');
+                    count++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            countEl.textContent = count;
+        });
+    });
+}
+
+// Check session on load
+if (sessionStorage.getItem('mp_auth') === 'true') {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    document.addEventListener('DOMContentLoaded', initContent);
+} else {
+    document.addEventListener('DOMContentLoaded', () => {
+        const gateInput = document.getElementById('gateInput');
+        const gateBtn = document.getElementById('gateBtn');
+        const gateError = document.getElementById('gateError');
+        const gateCard = document.getElementById('gateCard');
+
+        async function attemptLogin() {
+            const password = gateInput.value;
+            const hash = await sha256(password);
+            if (hash === HASH) {
+                sessionStorage.setItem('mp_auth', 'true');
+                gateError.classList.remove('visible');
+                unlockContent();
+            } else {
+                gateError.classList.add('visible');
+                gateCard.classList.remove('shake');
+                void gateCard.offsetWidth; // force reflow
+                gateCard.classList.add('shake');
+            }
+        }
+
+        gateBtn.addEventListener('click', attemptLogin);
+        gateInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') attemptLogin();
+        });
+    });
+}
+
+// ── Preview toggle ──
+function togglePreview(id) {
+    const el = document.getElementById('preview-' + id);
+    const btn = el.parentElement.querySelector('.btn-preview');
+    if (el.classList.contains('open')) {
+        el.classList.remove('open');
+        btn.classList.remove('active');
+        btn.textContent = 'Ver preview';
+    } else {
+        el.classList.add('open');
+        btn.classList.add('active');
+        btn.textContent = 'Cerrar preview';
+    }
+}
+</script>
+
+</body>
+</html>
